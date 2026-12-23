@@ -1,0 +1,19 @@
+.DS_Store
+
+.vscode/
+.idea/
+*.iml
+
+node_modules/
+package-lock.json
+
+# Explicit repository allowlist for the extension directory
+/extensions/**
+!/extensions/
+!/extensions/pi-rules-piewf/
+!/extensions/pi-rules-piewf/index.ts
+!/extensions/pi-rules-piewf/policy.ts
+!/extensions/pi-rules-piewf/delivery.ts
+!/extensions/pi-rules-piewf/host.ts
+!/extensions/pi-rules-piewf/*.test.ts
+!/extensions/pi-rules-piewf/test-support.ts
