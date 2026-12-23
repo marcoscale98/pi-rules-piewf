@@ -1,0 +1,34 @@
+{
+  "name": "pi-rules-piewf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Optional role-based Rule policies for pi-rules in Pi-extensible-workflows agents",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "scripts": {
+    "test": "node --test --test-timeout=60000 --test-force-exit extensions/pi-rules-piewf/*.test.ts"
+  },
+  "dependencies": {
+    "pi-extensible-workflows": "6.4.0"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.9.0",
+    "@piewf/pi-ext-roles": "^0.2.1"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/pi-rules-piewf/index.ts"
+    ]
+  },
+  "piRulesPiewf": {
+    "sessionFilterContract": 1
+  }
+}

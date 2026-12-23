@@ -1,0 +1,22 @@
+direction: right
+
+piewf: piewf host (parent session) {
+  settings: Effective settings\n(global, trusted project, role, parent)
+  validate: Validator + launch check\n(pi-rules-piewf)
+  settings -> validate: rejects malformed\npolicies before launch
+}
+
+agent: Agent (in-process or external process) {
+  integration: pi-rules-piewf
+  rules: pi-rules
+  integration -> rules: "one session filter\n(contract v1, event bus)" {
+    style.stroke-dash: 3
+  }
+  rules -> model: activates only kept Rules
+  model: Model context
+}
+
+piewf.settings -> agent.integration: session_start settings\nor settings file
+piewf.validate -> agent: refuses launch if pi-rules\nis not loaded or incompatible {
+  style.stroke-dash: 3
+}
